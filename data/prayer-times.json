@@ -1,14 +1,14 @@
 {
   "source": {
-    "name": "MosquePrayerTimes",
-    "url": "https://mosqueprayertimes.com/widget/Salafimasjid/1/0",
-    "masjidId": "Salafimasjid"
+    "name": "Mawaqit",
+    "url": "https://mawaqit.net/en/masjid-as-salafi-hayward-94544-united-states",
+    "masjidId": "masjid-as-salafi-hayward-94544-united-states"
   },
-  "date": "Friday, November 27, 2026",
-  "dateISO": "2026-11-27",
-  "hijriDate": "Jumaada II 17, 1448",
+  "date": "Saturday, November 28, 2026",
+  "dateISO": "2026-11-28",
+  "hijriDate": "",
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-11-27T14:07:10-08:00",
+  "updatedAt": "2026-11-28T05:15:35-08:00",
   "prayers": {
     "Fajr": {
       "adhan": "5:45 AM",
@@ -19,8 +19,8 @@
       "iqamah": null
     },
     "Dhuhr": {
-      "adhan": "11:57 PM",
-      "iqamah": "1:00 PM"
+      "adhan": "11:56 AM",
+      "iqamah": "12:30 PM"
     },
     "Asr": {
       "adhan": "2:32 PM",
