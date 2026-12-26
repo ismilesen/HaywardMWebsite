@@ -1,0 +1,13 @@
+:root {
+  --donation-gold: #c9a458;
+  --donation-gold-dark: #9b762f;
+  --donation-ink: #15251f;
+  --donation-green: #1d4b3a;
+  --donation-cream: #f7f2e7;
+  --donation-border: rgba(21, 37, 31, 0.14);
+}
+
+.donation-page {
+  background: #fffdf8;
+  color: var(--donation-ink);
+}

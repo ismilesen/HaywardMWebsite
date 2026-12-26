@@ -12,7 +12,7 @@
       timeZone: TIMEZONE,
       year: "numeric", month: "2-digit", day: "2-digit",
       hour: "2-digit", minute: "2-digit", second: "2-digit",
-      hour12: false
+      hourCycle: "h23"
     }).formatToParts(new Date());
     const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
     return {
@@ -27,11 +27,12 @@
   }
 
   function toMinutes(value) {
-    if (!value) return null;
+    if (typeof value !== "string") return null;
     const match = value.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
     if (!match) return null;
     let hour = Number(match[1]);
     const minute = Number(match[2]);
+    if (hour < 1 || hour > 12 || minute > 59) return null;
     const period = match[3].toUpperCase();
     if (period === "AM" && hour === 12) hour = 0;
     if (period === "PM" && hour !== 12) hour += 12;
@@ -39,6 +40,9 @@
   }
 
   function validate(data) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(data?.dateISO || "") || data?.timezone !== TIMEZONE) {
+      throw new Error("Invalid schedule date or timezone");
+    }
     for (const prayer of ORDER) {
       const item = data?.prayers?.[prayer];
       if (!item || toMinutes(item.adhan) === null) throw new Error(`Invalid ${prayer} adhan time`);
@@ -120,63 +124,50 @@
 
   async function refreshPrayerTimes() {
     try {
-      const response = await fetch(
-        `${DATA_URL}?v=${Date.now()}`,
-        { cache: "no-store" }
-      );
-  
-      if (!response.ok) {
-        throw new Error("Failed to fetch prayer times");
-      }
-  
-      schedule = validate(await response.json());
-  
+      const response = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      const nextSchedule = validate(await response.json());
+      schedule = nextSchedule;
       renderPrayers();
       renderJummah();
       updateCountdown();
-  
       document.getElementById("date-line").textContent =
-        [schedule.date, schedule.hijriDate]
-          .filter(Boolean)
-          .join(" • ");
-  
+        [schedule.date, schedule.hijriDate].filter(Boolean).join(" • ");
       const stale = schedule.dateISO !== todayISO();
-  
       status(
         stale ? "error" : "live",
         stale
-          ? `Showing the latest saved schedule for ${schedule.date}`
-          : "Official schedule from MosquePrayerTimes"
+          ? `Showing the latest saved Mawaqit schedule for ${schedule.date}`
+          : "Official schedule from Mawaqit"
       );
-  
     } catch (error) {
       console.error("Prayer time refresh failed:", error);
+      if (schedule) {
+        status("error", `Unable to refresh. Showing saved Mawaqit schedule for ${schedule.date}`);
+        return;
+      }
+      document.getElementById("prayer-list").innerHTML =
+        `<div class="loading-row">The official prayer schedule could not be loaded.</div>`;
+      document.getElementById("next-prayer-name").textContent = "Unavailable";
+      document.getElementById("next-prayer-adhan").textContent = "Unavailable";
+      document.getElementById("next-prayer-iqamah").textContent = "Unavailable";
+      document.getElementById("next-prayer-countdown").textContent = "Unavailable";
+      document.getElementById("date-line").textContent = "Schedule temporarily unavailable";
+      status("error", "Mawaqit prayer schedule unavailable");
     }
   }
 
-  async function start() {
-    try {
-      const response = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: "no-store" });
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-      schedule = validate(await response.json());
-      renderPrayers();
-      renderJummah();
-      document.getElementById("date-line").textContent = [schedule.date, schedule.hijriDate].filter(Boolean).join(" • ");
+  function start() {
+    refreshPrayerTimes();
+    setInterval(() => {
+      if (!schedule) return;
       updateCountdown();
-      setInterval(updateCountdown, 1000);
-      setInterval(refreshPrayerTimes, 15 * 60 * 1000);
-      const stale = schedule.dateISO !== todayISO();
-      status(stale ? "error" : "live", stale ? `Showing the latest saved schedule for ${schedule.date}` : "Official schedule from MosquePrayerTimes");
-    } catch (error) {
-      console.error(error);
-      document.getElementById("prayer-list").innerHTML = `<div class="loading-row">The official prayer schedule could not be loaded.</div>`;
-      document.getElementById("next-prayer-name").textContent = "Unavailable";
-      document.getElementById("next-prayer-adhan").textContent = "—";
-      document.getElementById("next-prayer-iqamah").textContent = "—";
-      document.getElementById("next-prayer-countdown").textContent = "—";
-      document.getElementById("date-line").textContent = "Schedule temporarily unavailable";
-      status("error", "Official prayer schedule unavailable");
-    }
+      if (schedule.dateISO !== todayISO()) {
+        status("error", `Showing the latest saved Mawaqit schedule for ${schedule.date}`);
+      }
+    }, 1000);
+    // Keep retrying even if the initial request failed.
+    setInterval(refreshPrayerTimes, 15 * 60 * 1000);
   }
 
   window.addEventListener("DOMContentLoaded", start);

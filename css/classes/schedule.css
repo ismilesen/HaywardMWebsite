@@ -1,0 +1,3 @@
+.classes-list h2 { font-family: "Libre Baskerville", Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 8px 0 30px; }
+
+.schedule-intro { max-width: 760px; color: var(--muted); line-height: 1.75; }

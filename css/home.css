@@ -1,0 +1,8 @@
+/* Home styles, loaded directly by the browser. */
+@import url("home/hero.css");
+@import url("home/prayer-times.css");
+@import url("home/community.css");
+@import url("home/about.css");
+@import url("home/donation.css");
+@import url("home/classes.css");
+@import url("home/families.css");

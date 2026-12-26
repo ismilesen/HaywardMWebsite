@@ -1,0 +1,6 @@
+.virtues-section { background: #f1eee5; }
+.virtues-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.25rem; margin-top: 2rem; }
+.virtue-card { position: relative; margin: 0; padding: 2rem; border-radius: 20px; background: white; box-shadow: 0 15px 40px rgba(21,37,31,.06); }
+.virtue-number { display: inline-block; margin-bottom: 2rem; color: var(--donation-gold-dark); font-weight: 800; letter-spacing: .08em; }
+.virtue-card p { margin: 0 0 1.5rem; color: #253a31; font: 700 1.18rem/1.7 "Libre Baskerville", serif; }
+.virtue-card cite { color: #758078; font-style: normal; font-size: .9rem; }

@@ -1,0 +1,4 @@
+.final-donation-cta { padding: clamp(5rem, 10vw, 8rem) 0; background: linear-gradient(135deg, #102d23, #1b523e); color: white; text-align: center; }
+.final-donation-inner { max-width: 850px; }
+.final-donation-cta h2 { margin: .6rem auto 1rem; font-size: clamp(2rem, 4.5vw, 4rem); line-height: 1.2; }
+.final-donation-cta p:not(.eyebrow) { max-width: 690px; margin: 0 auto 2rem; color: rgba(255,255,255,.76); font-size: 1.05rem; line-height: 1.8; }

@@ -1,0 +1,72 @@
+.donation-methods-section { background: #fffdf8; }
+.donation-heading { align-items: end; }
+.donation-heading > p { max-width: 330px; color: #68736e; }
+.donation-method-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.35rem; margin-top: 2rem; }
+
+.donation-method-card {
+  position: relative;
+  display: flex;
+  min-height: 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--donation-border);
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 15px 42px rgba(21,37,31,.07);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.donation-method-card:hover { transform: translateY(-4px); border-color: rgba(201,164,88,.65); box-shadow: 0 24px 54px rgba(21,37,31,.11); }
+.featured-method { background: linear-gradient(145deg, #bf9000, #0f2d23); color: white; }
+.featured-method p { color: rgba(255,255,255,.72) !important; }
+.method-badge { position: absolute; top: 1.2rem; right: 1.2rem; padding: .35rem .65rem; border-radius: 999px; background: var(--donation-cream); color: #6c582e; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.method-icon { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 1.25rem; border-radius: 16px; background: var(--donation-cream); color: var(--donation-green); font-weight: 800; }
+.donation-method-card h3 { margin: 0 0 .65rem; font: 700 1.5rem "Libre Baskerville", serif; }
+.donation-method-card p { margin: 0 0 1.25rem; color: #68736e; line-height: 1.7; }
+.method-button { width: 100%; margin-top: auto; text-align: center;}
+/* Donation buttons */
+.copy-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  margin-top: .75rem;
+  padding: .85rem 1rem;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: var(--donation-green);
+  color: white;
+
+  font: 700 .92rem "DM Sans", sans-serif;
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+/* Hover effect */
+.copy-button:hover {
+  transform: translateY(-1px);
+  background: #28624d;
+  color: white;
+  text-decoration: none;
+}
+
+/* Keyboard accessibility */
+.copy-button:focus-visible {
+  outline: 3px solid var(--donation-gold);
+  outline-offset: 3px;
+}
+
+/* Existing copied state for Zelle */
+.copy-button.is-copied {
+  background: var(--donation-gold-dark);
+}

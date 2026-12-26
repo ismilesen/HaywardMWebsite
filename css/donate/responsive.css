@@ -1,0 +1,14 @@
+@media (max-width: 820px) {
+  .campaign-intro-grid, .donation-method-grid, .virtues-grid { grid-template-columns: 1fr; }
+  .campaign-amounts { grid-template-columns: 1fr 1fr; }
+  .campaign-percentage { grid-column: 1 / -1; grid-row: 2; text-align: left !important; }
+  .campaign-goal { text-align: right !important; }
+  .donation-method-card { min-height: 285px; }
+}
+
+@media (max-width: 560px) {
+  .donation-hero-content { padding-top: 6.5rem; }
+  .campaign-progress-card { padding: 1.1rem; }
+  .campaign-amounts strong { font-size: 1.2rem; }
+  .donation-heading { align-items: flex-start; }
+}

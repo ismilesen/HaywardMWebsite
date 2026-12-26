@@ -1,0 +1,15 @@
+.nav-donate {
+  padding: 0.68rem 1rem !important;
+  border-radius: 999px;
+  background: var(--donation-gold);
+  color: #18231f !important;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(155, 118, 47, 0.22);
+}
+
+.nav-donate:hover,
+.nav-donate:focus-visible,
+.nav-donate.is-current {
+  background: #dfbd73;
+  transform: translateY(-1px);
+}

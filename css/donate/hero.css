@@ -1,0 +1,61 @@
+.donation-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 650px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(110deg, rgba(10, 31, 24, 0.95), rgba(22, 64, 48, 0.80)),
+    url("../../assets/hayward-landscape.jpeg") center/cover no-repeat;
+}
+
+.donation-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -38% auto;
+  width: 520px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.018);
+  z-index: -1;
+}
+
+.donation-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(201, 164, 88, 0.2), transparent 34%);
+  z-index: -1;
+}
+
+.donation-hero-content {
+  width: min(860px, 100%);
+  padding-block: 7.5rem 5.5rem;
+  text-align: center;
+  color: white;
+}
+
+.donation-hero h1,
+.campaign-intro h2,
+.donation-methods-section h2,
+.virtues-section h2,
+.final-donation-cta h2 {
+  font-family: "Libre Baskerville", serif;
+}
+
+.donation-hero h1 {
+  max-width: 790px;
+  margin: 0.45rem auto 1rem;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.donation-hero-lead {
+  max-width: 650px;
+  margin: 0 auto 2.25rem;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.7;
+  color: rgba(255,255,255,.86);
+}

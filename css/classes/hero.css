@@ -1,0 +1,23 @@
+.classes-hero { padding: 88px 0 78px; color: var(--white); background: linear-gradient(125deg, var(--forest-950), var(--forest-800)); }
+
+.classes-hero .eyebrow { color: var(--gold-300); }
+
+.classes-hero h1 { font-family: "Libre Baskerville", Georgia, serif; font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.2; margin: 10px 0 18px; }
+
+.classes-hero p:last-child { max-width: 640px; color: rgba(255,255,255,.82); font-size: 1.08rem; }
+
+@media (max-width: 760px) {
+.classes-hero { padding: 64px 0; }
+}
+
+.classes-hero { position: relative; isolation: isolate; background: #092c24 url('../../assets/class-in-sessionss.jpeg') center 48% / cover no-repeat; min-height: 390px; display: flex; align-items: center; }
+
+.classes-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7,34,28,.94), rgba(7,34,28,.72) 56%, rgba(7,34,28,.45)); }
+
+.classes-hero-inner { position: relative; }
+
+.classes-hero .button { margin-top: 22px; }
+
+@media (max-width: 760px) {
+.classes-hero { min-height: 340px; }
+}

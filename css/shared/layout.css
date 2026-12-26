@@ -1,0 +1,18 @@
+.container {
+  width: min(calc(100% - 40px), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+@media (max-width: 640px) {
+.container {
+    width: min(calc(100% - 28px), var(--container));
+  }
+
+.section {
+    padding: 66px 0;
+  }
+}

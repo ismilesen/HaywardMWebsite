@@ -1,0 +1,44 @@
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--gold-300);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow-dark {
+  color: var(--gold-600);
+}
+
+.hero h1,
+.section-heading h2,
+.feature-card h2,
+.about-copy h2 {
+  font-family: "Libre Baskerville", Georgia, serif;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.section-heading h2,
+.feature-card h2,
+.about-copy h2 {
+  margin: 0;
+  color: var(--forest-950);
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 640px) {
+.section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

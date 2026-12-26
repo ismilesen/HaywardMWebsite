@@ -3,23 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta
-    name="description"
-    content="Masjid As-Salafi in Hayward, California. View today's prayer and iqamah times, Jumu'ah information, announcements, and directions."
-  >
+  <meta name="description" content="Masjid As-Salafi in Hayward, California. View today's prayer and iqamah times, Jumu'ah information, announcements, and directions.">
   <title>Masjid As-Salafi | Hayward, California</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/home.css">
   <script src="js/prayer-times.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/directions.js" defer></script>
   <script src="js/home-donation.js" defer></script>
+
 </head>
 
 <body>
@@ -59,7 +55,7 @@
         <a href="#about">About</a>
         <a class="nav-donate" href="donate.html">Donate</a>
         <div class="directions-dropdown">
-    <button class="directions-btn" onclick="toggleDirections(this)">
+    <button class="directions-btn">
         Get Directions ▾
     </button>
 
@@ -181,6 +177,8 @@
         </div>
       </div>
     </section>
+
+    <section class="prayer-section section" id="prayer-times" aria-labelledby="prayer-heading">
       <div class="container">
         <div class="section-heading">
           <div>
@@ -364,25 +362,6 @@
   <span aria-hidden="true">♥</span>
   <span>Help Build the Masjid</span>
 </a>
-  <script>
-function toggleDirections(button) {
-    const menu = button.nextElementSibling;
 
-    document.querySelectorAll('.directions-menu').forEach(m => {
-        if (m !== menu) m.classList.remove('show');
-    });
-
-    menu.classList.toggle('show');
-}
-
-// Close dropdown when clicking outside
-document.addEventListener('click', function(e) {
-    if (!e.target.closest('.directions-dropdown')) {
-        document.querySelectorAll('.directions-menu').forEach(menu => {
-            menu.classList.remove('show');
-        });
-    }
-});
-</script>
 </body>
 </html>
