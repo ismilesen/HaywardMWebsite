@@ -8,7 +8,7 @@
   "dateISO": "2026-12-30",
   "hijriDate": "21 Rajab 1448",
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-30T15:47:12-08:00",
+  "updatedAt": "2026-12-30T22:52:01-08:00",
   "prayers": {
     "Fajr": {
       "adhan": "6:05 AM",
@@ -23,15 +23,15 @@
       "iqamah": "12:30 PM"
     },
     "Asr": {
-      "adhan": "2:41 PM",
-      "iqamah": "3:01 PM"
+      "adhan": "2:42 PM",
+      "iqamah": "3:02 PM"
     },
     "Maghrib": {
-      "adhan": "4:59 PM",
-      "iqamah": "5:09 PM"
+      "adhan": "5:00 PM",
+      "iqamah": "5:10 PM"
     },
     "Isha": {
-      "adhan": "6:17 PM",
+      "adhan": "6:18 PM",
       "iqamah": "7:30 PM"
     }
   },
