@@ -4,22 +4,22 @@
     "url": "https://mawaqit.net/en/m/masjid-as-salafi-hayward-94544-united-states?showNotification=0&showSearchButton=0&showFooter=0&showFlashMessage=0&view=mobile",
     "masjidId": "masjid-as-salafi-hayward-94544-united-states"
   },
-  "date": "Thursday, December 31, 2026",
-  "dateISO": "2026-12-31",
-  "hijriDate": "22 Rajab 1448",
+  "date": "Friday, January 1, 2027",
+  "dateISO": "2027-01-01",
+  "hijriDate": "23 Rajab 1448",
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2026-12-31T18:53:37-08:00",
+  "updatedAt": "2027-01-01T03:27:51-08:00",
   "prayers": {
     "Fajr": {
-      "adhan": "6:05 AM",
-      "iqamah": "6:25 AM"
+      "adhan": "6:06 AM",
+      "iqamah": "6:26 AM"
     },
     "Sunrise": {
       "adhan": "7:23 AM",
       "iqamah": null
     },
     "Dhuhr": {
-      "adhan": "12:11 PM",
+      "adhan": "12:12 PM",
       "iqamah": "12:30 PM"
     },
     "Asr": {
@@ -27,11 +27,11 @@
       "iqamah": "3:02 PM"
     },
     "Maghrib": {
-      "adhan": "5:00 PM",
-      "iqamah": "5:10 PM"
+      "adhan": "5:01 PM",
+      "iqamah": "5:11 PM"
     },
     "Isha": {
-      "adhan": "6:18 PM",
+      "adhan": "6:19 PM",
       "iqamah": "7:30 PM"
     }
   },
