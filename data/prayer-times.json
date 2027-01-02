@@ -8,27 +8,27 @@
   "dateISO": "2027-01-01",
   "hijriDate": "23 Rajab 1448",
   "timezone": "America/Los_Angeles",
-  "updatedAt": "2027-01-01T17:19:17-08:00",
+  "updatedAt": "2027-01-01T23:53:15-08:00",
   "prayers": {
     "Fajr": {
       "adhan": "6:06 AM",
       "iqamah": "6:26 AM"
     },
     "Sunrise": {
-      "adhan": "7:23 AM",
+      "adhan": "7:24 AM",
       "iqamah": null
     },
     "Dhuhr": {
-      "adhan": "12:12 PM",
+      "adhan": "12:13 PM",
       "iqamah": "12:30 PM"
     },
     "Asr": {
-      "adhan": "2:42 PM",
-      "iqamah": "3:02 PM"
+      "adhan": "2:43 PM",
+      "iqamah": "3:03 PM"
     },
     "Maghrib": {
-      "adhan": "5:01 PM",
-      "iqamah": "5:11 PM"
+      "adhan": "5:02 PM",
+      "iqamah": "5:12 PM"
     },
     "Isha": {
       "adhan": "6:19 PM",
